@@ -7,11 +7,22 @@ topic branches were consolidated into `main` and retired on 8 November.
 
 ## December 2 — production and loop research
 
-Francis’s Tiercel endpoint now defaults to **two passes** on the released gfx1151 loop
-engine. It uses Strata v0.2.23 with both conversation-cache patches, the pinned
-Looped adapter, Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token context.
-OpenClaw and Kobe OpenCode offer Quick Fast (one pass, thinking off), Quick Normal (one pass, xhigh), Coding (two passes, xhigh) and Experimental (three passes, xhigh). The existing model ID selects Coding. The enabled systemd user service
-loads the two-pass profile on restart.
+Discord sessions use **Quick Normal** (one pass, xhigh). **Coding** (two passes, xhigh)
+is the Kobe OpenCode default and is available for individual Discord coding sessions.
+Both clients also offer Quick Fast (one pass, thinking off) and Experimental (three
+passes, xhigh). The canonical Tiercel model ID selects Coding and the systemd user
+service loads that profile on restart. The server uses Strata v0.2.23 with both
+conversation-cache patches, Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token
+context. The loop adapter is active in the two- and three-pass modes.
+
+On the first 85.6K Discord request after a model load, Quick Normal read the full
+prompt at **1,188 tok/s**. Its two tool follow-ups took **0.56 s and 0.46 s** of
+prefill. The prior engine achieved **1,334 tok/s** on a similarly sized prompt
+with weights already loaded. Keep this 11% gap open as a possible fork regression.
+Observe long, low-reuse traffic over the next few days. If the gap persists, compare
+the cache-patched baseline and the fork at one pass on the same 64K prompt. A
+two-pass compaction took **8m16s**, including **7m22s generating summaries**.
+[Live evidence and follow-up questions](experiments/strata-flash-next-loop/production-2026-12-02.md)
 
 The previous single-pass profile and executable are retained. The variants use
 separate SSD conversation-cache directories. Sessions first returning to two-pass

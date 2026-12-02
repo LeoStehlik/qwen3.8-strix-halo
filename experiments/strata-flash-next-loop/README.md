@@ -13,7 +13,7 @@ One AMD Ryzen AI Max+ 395 with Radeon 8060S (gfx1151), 128 GB unified memory, Ub
 | Engine request wall time | 7.90 s | 11.60 s |
 | Draft tokens accepted / offered | 73 / 146 | 76 / 154 |
 
-On this prompt the loop took 3.69 seconds longer. Both variants passed the retrieval and tool cases. Leo selected two passes for everyday use to evaluate the quality tradeoff. This single fixture does not establish a coding or reasoning advantage.
+On this prompt the loop took 3.69 seconds longer. Both variants passed the retrieval and tool cases. Coding uses two passes to evaluate the quality tradeoff. This single fixture does not establish a coding or reasoning advantage.
 
 | Check | Observed result |
 | --- | --- |
@@ -36,8 +36,10 @@ The enabled `strata-flash-next.service` serves all four presets at the existing 
 | --- | --- | ---: | --- |
 | Quick Fast | `qwen3.8-flash-next-quick-fast` | 1 | Off |
 | Quick Normal | `qwen3.8-flash-next-quick-normal` | 1 | xhigh |
-| Coding (default) | `qwen3.8-flash-next-unsloth-ud-q4_k_xl` | 2 | xhigh |
+| Coding | `qwen3.8-flash-next-unsloth-ud-q4_k_xl` | 2 | xhigh |
 | Experimental | `qwen3.8-flash-next-3p` | 3 | xhigh |
+
+Discord defaults to **Quick Normal**. Kobe OpenCode and the server's canonical model ID default to **Coding**. The one-pass Discord trace shows a full 85.6K read followed by two tool continuations with more than 99.8% prefix reuse. [Live measurements, compaction breakdown and next steps](production-2026-12-02.md)
 
 Select the **tiercelmoe** provider in OpenClaw’s `/model` picker, or **tiercel** in OpenCode’s model picker. For OpenCode CLI, use `opencode run --model tiercel/<API model ID>`. Each client or conversation selects its own preset. Tiercel runs one engine at a time. When the next request needs a different pass count, the server waits for the current turn, unloads its process and loads the requested mode. The in-memory conversation cache starts cold. Quick Fast and Quick Normal can alternate on the same loaded process. Each distinct pass count has its own SSD spill directory. The explicit reasoning preset also applies when a client sends a contrary thinking flag.
 
