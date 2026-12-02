@@ -1,5 +1,7 @@
 # Two-pass Flash-Next on Strix Halo
 
+**The original non-loop engine is back in production.** The picker release and reproduction instructions below describe the December 2 trial. [Rollback findings and priorities](production-2026-12-02.md#why-the-picker-was-withdrawn)
+
 This experiment runs the Looped adapter against the same Unsloth UD-Q4_K_XL base and DFlash2 drafter as Tiercel's production service. T1 uses the ordinary model. T2 sends the activations through layers 16–31 a second time and uses the learned adapter. The base weights are shared. Each pass has its own recurrent and attention state.
 
 ## Results on December 2, 2026
@@ -39,7 +41,7 @@ The enabled `strata-flash-next.service` serves all four presets at the existing 
 | Coding | `qwen3.8-flash-next-unsloth-ud-q4_k_xl` | 2 | xhigh |
 | Experimental | `qwen3.8-flash-next-3p` | 3 | xhigh |
 
-Discord defaults to **Quick Normal**. Kobe OpenCode and the server's canonical model ID default to **Coding**. The one-pass Discord trace shows a full 85.6K read followed by two tool continuations with more than 99.8% prefix reuse. [Live measurements, compaction breakdown and next steps](production-2026-12-02.md)
+During the trial, Discord defaulted to **Quick Normal**. Kobe OpenCode and the server's canonical model ID defaulted to **Coding**. The one-pass Discord trace shows a full 85.6K read followed by two tool continuations with more than 99.8% prefix reuse. [Live measurements, compaction breakdown and next steps](production-2026-12-02.md)
 
 Select the **tiercelmoe** provider in OpenClaw’s `/model` picker, or **tiercel** in OpenCode’s model picker. For OpenCode CLI, use `opencode run --model tiercel/<API model ID>`. Each client or conversation selects its own preset. Tiercel runs one engine at a time. When the next request needs a different pass count, the server waits for the current turn, unloads its process and loads the requested mode. The in-memory conversation cache starts cold. Quick Fast and Quick Normal can alternate on the same loaded process. Each distinct pass count has its own SSD spill directory. The explicit reasoning preset also applies when a client sends a contrary thinking flag.
 

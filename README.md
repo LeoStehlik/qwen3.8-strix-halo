@@ -11,7 +11,9 @@ current Flash-Next work and the earlier 27B/DFlash2 deployment.
 Francis handoff. The completed deployment and investigation branches have been
 consolidated here and retired.
 
-- [December 2 production loop picker, checkpoint tests and timings](experiments/strata-flash-next-loop/)
+Production uses the original **non-loop Strata v0.2.23** build with cache patches 7382 and 7346. The four-preset picker is retained for research. [Rollback findings and priorities](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
+
+- [December 2 loop picker trial, checkpoint tests and timings](experiments/strata-flash-next-loop/)
 - [December 2 live prefill, tool-call reuse, compaction and next steps](experiments/strata-flash-next-loop/production-2026-12-02.md)
 - [Flash-Next deployment guide](docs/STRATA-FLASH-NEXT.md)
 - [Current handoff and serving state](handoff.md)

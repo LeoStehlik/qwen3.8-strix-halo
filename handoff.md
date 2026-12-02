@@ -5,30 +5,23 @@ renamed from the earlier 27B/DFlash2-specific name on 7 November. `main` is the
 canonical branch for deployment, experiments, evidence and this handoff. Completed
 topic branches were consolidated into `main` and retired on 8 November.
 
-## December 2 — production and loop research
+## December 2 — original engine restored
 
-Discord sessions use **Quick Normal** (one pass, xhigh). **Coding** (two passes, xhigh)
-is the Kobe OpenCode default and is available for individual Discord coding sessions.
-Both clients also offer Quick Fast (one pass, thinking off) and Experimental (three
-passes, xhigh). The canonical Tiercel model ID selects Coding and the systemd user
-service loads that profile on restart. The server uses Strata v0.2.23 with both
-conversation-cache patches, Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token
-context. The loop adapter is active in the two- and three-pass modes.
+Tiercel is serving the original **non-loop Strata v0.2.23** executable with cache
+patches 7382 and 7346. Its SHA-256 is
+`787516f2948854f67cba5efc5c08fefb6390383976ca6f877063d13ec971619f`.
+The original profile restores the Unsloth UD-Q4_K_XL weights, DFlash2, INT8 KV,
+262,144-token context and the pre-loop conversation-cache directory. The systemd
+service starts this build. OpenClaw's Tiercel Discord route and Kobe OpenCode both
+use `qwen3.8-flash-next-unsloth-ud-q4_k_xl`. A completion from Kobe using
+OpenCode's configured endpoint and credentials returned the requested word.
 
-On the first 85.6K Discord request after a model load, Quick Normal read the full
-prompt at **1,188 tok/s**. Its two tool follow-ups took **0.56 s and 0.46 s** of
-prefill. The prior engine achieved **1,334 tok/s** on a similarly sized prompt
-with weights already loaded. Keep this 11% gap open as a possible fork regression.
-Observe long, low-reuse traffic over the next few days. If the gap persists, compare
-the cache-patched baseline and the fork at one pass on the same 64K prompt. A
-two-pass compaction took **8m16s**, including **7m22s generating summaries**.
-[Live evidence and follow-up questions](experiments/strata-flash-next-loop/production-2026-12-02.md)
-
-The previous single-pass profile and executable are retained. The variants use
-separate SSD conversation-cache directories. Sessions first returning to two-pass
-inference must prefill their context again. For the binary, dependencies, measured
-T1/T2 comparison, live verification and rollback, see the
-[loop deployment record](experiments/strata-flash-next-loop/).
+The four-preset picker was withdrawn after an OpenCode tool continuation failed
+during a pass-count change. The loop binary, adapter, Control build, release and
+private picker configuration are retained for offline work. Start with request
+admission during reloads and the cost of switching between clients. The 11%
+single-pass prefill gap remains an open measurement question.
+[Production results and rollback findings](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
 
 ## November 20 deployment measurements
 
