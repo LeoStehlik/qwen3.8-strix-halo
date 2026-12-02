@@ -1,11 +1,19 @@
-# Handoff for Francis — Strata 0.1.63 / DFlash2, 2026-11-20
+# Handoff for Francis — Flash-Next on Strix Halo
 
 Repository: [Qwen3.8 inference on Strix Halo](https://github.com/LeoStehlik/qwen3.8-strix-halo),
 renamed from the earlier 27B/DFlash2-specific name on 7 November. `main` is the
 canonical branch for deployment, experiments, evidence and this handoff. Completed
 topic branches were consolidated into `main` and retired on 8 November.
 
-## Current deployment — November 20
+## December 2 — production and loop research
+
+Tiercel's normal service uses Strata v0.2.23 with the two conversation-cache patches,
+Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token context. Its normal launch
+omits the loop adapter. The opt-in gfx1151 build, exact dependencies and synthetic
+T1/T2 test evidence are in the [loop experiment](experiments/strata-flash-next-loop/).
+Use a distinct cache directory when evaluating it.
+
+## November 20 deployment measurements
 
 The [release trial](docs/STRATA-RELEASE-TRIAL-2026-11-20.md) is complete.
 **Engine/control 0.1.63 from Strata v0.2.17 now serves Flash-Next UD-Q4_K_XL

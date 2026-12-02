@@ -11,6 +11,7 @@ current Flash-Next work and the earlier 27B/DFlash2 deployment.
 Francis handoff. The completed deployment and investigation branches have been
 consolidated here and retired.
 
+- [December 2 loop-adapter build, checkpoint tests and timings](experiments/strata-flash-next-loop/)
 - [Flash-Next deployment guide](docs/STRATA-FLASH-NEXT.md)
 - [Current handoff and serving state](handoff.md)
 - [November 20 ecosystem review and packaged Strata trial](docs/ECOSYSTEM-REVIEW-2026-11-20.md)
@@ -21,7 +22,7 @@ consolidated here and retired.
 The earlier 27B/DFlash2 setup remains documented below and in its installation
 guide. Use the Strata guide above for Flash-Next.
 
-## Current deployment — 2026-11-20
+## November 20 deployment measurements
 
 [Strata v0.2.17 / engine-control 0.1.63 with DFlash2 is deployed](docs/STRATA-RELEASE-TRIAL-2026-11-20.md).
 The target remains Flash-Next UD-Q4_K_XL, with INT8 KV and a 262K context limit.
