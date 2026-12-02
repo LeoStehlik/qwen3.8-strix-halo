@@ -23,6 +23,10 @@ admission during reloads and the cost of switching between clients. The 11%
 single-pass prefill gap remains an open measurement question.
 [Production results and rollback findings](experiments/strata-flash-next-loop/production-2026-12-02.md#why-the-picker-was-withdrawn)
 
+For the incident itself, the [three-host timeline](experiments/strata-flash-next-loop/interleaved-clients-2026-12-02.md) follows the Git tool continuation that failed during a reload and the WrenLore call that took 8m11s to return a 73 ms tool result.
+
+The [December 3 trial plan](experiments/strata-flash-next-loop/interleaved-clients-2026-12-02.md#december-3-coding-trial) gives OpenCode exclusive use of Tiercel to compare one-pass and two-pass coding on the same task.
+
 ## November 20 deployment measurements
 
 The [release trial](docs/STRATA-RELEASE-TRIAL-2026-11-20.md) is complete.

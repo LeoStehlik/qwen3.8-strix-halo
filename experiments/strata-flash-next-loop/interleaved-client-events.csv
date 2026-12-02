@@ -1,0 +1,32 @@
+utc,source,client_seq,event,value,detail
+20:47:58.793,OpenCode,5869,user,,
+20:51:19.590,Strata journal,,switch,2,Requested pass count
+20:52:57.971,Strata journal,,ready,,Worker ready
+20:57:38.348,Strata journal,,switch,1,Requested pass count
+20:59:14.421,OpenCode,5880,assistant,provider.internal,the engine is starting (a minute or two); try again shortly
+20:59:14.423,OpenCode log,,error,Failed to drain Session,the engine is starting (a minute or two); try again shortly
+20:59:14.424,OpenCode,5902,idle,failed,the engine is starting (a minute or two); try again shortly
+20:59:33.880,Strata journal,,ready,,Worker ready
+21:07:36.033,OpenCode,5906,user,,
+21:07:38.847,Strata journal,,switch,2,Requested pass count
+21:09:29.541,Strata journal,,ready,,Worker ready
+21:31:50.292,OpenCode,6128,idle,succeeded,
+21:32:09.821,Strata journal,,switch,1,Requested pass count
+21:33:50.833,Strata journal,,ready,,Worker ready
+21:35:49.486,Strata journal,,switch,2,Requested pass count
+21:37:54.690,Strata journal,,ready,,Worker ready
+21:39:18.648,Strata journal,,switch,1,Requested pass count
+21:40:24.028,OpenCode,6133,user,,
+21:41:35.752,Strata journal,,ready,,Worker ready
+21:43:53.320,Strata journal,,switch,2,Requested pass count
+21:46:17.294,Strata journal,,ready,,Worker ready
+21:50:04.890,OpenCode,6168,assistant,aborted,Step interrupted
+21:50:04.892,OpenCode,6170,idle,interrupted,
+21:50:15.678,OpenCode,6174,user,,
+22:00:18.738,Strata journal,,switch,1,Requested pass count
+22:01:45.773,Strata journal,,ready,,Worker ready
+22:03:44.319,Strata journal,,switch,2,Requested pass count
+22:05:41.508,Strata journal,,ready,,Worker ready
+22:09:08.180,Strata journal,,original ready,,Non-loop service ready
+22:21:04.621,OpenCode,6356,user,,
+22:21:29.100,OpenCode,6375,idle,succeeded,

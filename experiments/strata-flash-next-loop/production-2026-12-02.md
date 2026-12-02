@@ -44,6 +44,8 @@ The [controlled fixture](README.md#results-on-december-2-2026) remains the refer
 
 ## Why the picker was withdrawn
 
+The three-host trace matches 12 model calls across Strata, Discord and OpenCode. It includes the failed Git continuation, four alternating worker reloads, the 73 ms WrenLore tool execution and a successful post-rollback page creation. [UTC timeline and per-turn logs](interleaved-clients-2026-12-02.md)
+
 Discord remained usable during the trial. Leo reported that the main annoyance there was waiting for long prompts to prefill. The reason for rolling back was OpenCode on Kobe, where a coding session stopped mid-task and needed manual intervention. For a simple WrenLore MCP action in OpenCode, Leo observed a wait of several minutes with the loop build and only a few seconds with the original engine. Those are approximate end-to-end waits as experienced in the client. The trace below documents a separate tool continuation that required a retry.
 
 The operational failure was a tool conversation ending during a model switch. At 20:57:36 UTC, the two-pass worker finished generating a Git tool call. OpenCode recorded the shell command as completed. Strata started reloading one pass at 20:57:38. OpenCode recorded a terminal engine-starting error at 20:59:14 while attempting its continuation. The one-pass worker became ready at 20:59:33. The successful tool action was already complete. The model failed to continue from its result.
