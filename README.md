@@ -11,7 +11,7 @@ current Flash-Next work and the earlier 27B/DFlash2 deployment.
 Francis handoff. The completed deployment and investigation branches have been
 consolidated here and retired.
 
-- [December 2 loop-adapter build, checkpoint tests and timings](experiments/strata-flash-next-loop/)
+- [December 2 production loop picker, checkpoint tests and timings](experiments/strata-flash-next-loop/)
 - [Flash-Next deployment guide](docs/STRATA-FLASH-NEXT.md)
 - [Current handoff and serving state](handoff.md)
 - [November 20 ecosystem review and packaged Strata trial](docs/ECOSYSTEM-REVIEW-2026-11-20.md)

@@ -7,11 +7,17 @@ topic branches were consolidated into `main` and retired on 8 November.
 
 ## December 2 — production and loop research
 
-Tiercel's normal service uses Strata v0.2.23 with the two conversation-cache patches,
-Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token context. Its normal launch
-omits the loop adapter. The opt-in gfx1151 build, exact dependencies and synthetic
-T1/T2 test evidence are in the [loop experiment](experiments/strata-flash-next-loop/).
-Use a distinct cache directory when evaluating it.
+Francis’s Tiercel endpoint now defaults to **two passes** on the released gfx1151 loop
+engine. It uses Strata v0.2.23 with both conversation-cache patches, the pinned
+Looped adapter, Unsloth UD-Q4_K_XL, DFlash2, INT8 KV and a 262,144-token context.
+OpenClaw and Kobe OpenCode offer Quick Fast (one pass, thinking off), Quick Normal (one pass, xhigh), Coding (two passes, xhigh) and Experimental (three passes, xhigh). The existing model ID selects Coding. The enabled systemd user service
+loads the two-pass profile on restart.
+
+The previous single-pass profile and executable are retained. The variants use
+separate SSD conversation-cache directories. Sessions first returning to two-pass
+inference must prefill their context again. For the binary, dependencies, measured
+T1/T2 comparison, live verification and rollback, see the
+[loop deployment record](experiments/strata-flash-next-loop/).
 
 ## November 20 deployment measurements
 

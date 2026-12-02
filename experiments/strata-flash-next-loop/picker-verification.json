@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02",
+  "prompt": "What is 19 plus 24? Give the number.",
+  "method": "Single streaming request per preset. Wall time includes any pass change, queueing, prefill and generation. Engine process sequence is local to this test.",
+  "cases": [
+    {
+      "model": "qwen3.8-flash-next-quick-fast",
+      "passes": 1,
+      "wall_s": 79.8,
+      "thinking_chars": 0,
+      "answer": "43",
+      "engine_process_sequence": 1
+    },
+    {
+      "model": "qwen3.8-flash-next-quick-normal",
+      "passes": 1,
+      "wall_s": 1.4,
+      "thinking_chars": 131,
+      "answer": "43",
+      "engine_process_sequence": 1
+    },
+    {
+      "model": "qwen3.8-flash-next-3p",
+      "passes": 3,
+      "wall_s": 94.4,
+      "thinking_chars": 136,
+      "answer": "43",
+      "engine_process_sequence": 2
+    },
+    {
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "passes": 2,
+      "wall_s": 115.9,
+      "thinking_chars": 106,
+      "answer": "43",
+      "engine_process_sequence": 3
+    }
+  ]
+}

@@ -13,7 +13,7 @@ One AMD Ryzen AI Max+ 395 with Radeon 8060S (gfx1151), 128 GB unified memory, Ub
 | Engine request wall time | 7.90 s | 11.60 s |
 | Draft tokens accepted / offered | 73 / 146 | 76 / 154 |
 
-On this prompt the loop took 3.69 seconds longer. Both variants passed the retrieval and tool cases. The evidence supports keeping the original deployment for Francis. A coding or reasoning advantage, production-length context, service load and live OpenClaw behavior require separate evidence.
+On this prompt the loop took 3.69 seconds longer. Both variants passed the retrieval and tool cases. Leo selected two passes for everyday use to evaluate the quality tradeoff. This single fixture does not establish a coding or reasoning advantage.
 
 | Check | Observed result |
 | --- | --- |
@@ -26,7 +26,28 @@ On this prompt the loop took 3.69 seconds longer. Both variants passed the retri
 
 [Full synthetic probe receipts](receipts.json) include timing, token IDs, draft counts and restore replies. The first, discarded control appended a space after the model's completed chat template and produced only an end token on the production binary. The published fixture checkpoints before the question and leaves the rendered chat prompt intact.
 
-After the probes the normal service restarted with its original executable (SHA-256 `787516f2948854f67cba5efc5c08fefb6390383976ca6f877063d13ec971619f`), its 262,144-token context and DFlash2. Authenticated health and a real chat completion passed. The published binary was downloaded from the release and matched the tested executable (SHA-256 `569f565783ccec27a0c6fa31a5b911c2b6f70f91a852ce3cf8e5ded9b164b398`).
+Immediately after the comparison the normal service restarted with its original executable (SHA-256 `787516f2948854f67cba5efc5c08fefb6390383976ca6f877063d13ec971619f`), its 262,144-token context and DFlash2. Authenticated health and a real chat completion passed. The published binary was downloaded from the release and matched the tested executable (SHA-256 `569f565783ccec27a0c6fa31a5b911c2b6f70f91a852ce3cf8e5ded9b164b398`).
+
+## Production rollout
+
+The enabled `strata-flash-next.service` serves all four presets at the existing Tiercel provider URL. On a restart it loads Coding (two passes). Its private Control 0.1.70 copy dispatches requests by model ID. The service uses INT8 KV, DFlash2, a 262,144-token context and 16,384-token prefill chunks in all modes.
+
+| OpenClaw and OpenCode picker | API model ID | Passes | Thinking |
+| --- | --- | ---: | --- |
+| Quick Fast | `qwen3.8-flash-next-quick-fast` | 1 | Off |
+| Quick Normal | `qwen3.8-flash-next-quick-normal` | 1 | xhigh |
+| Coding (default) | `qwen3.8-flash-next-unsloth-ud-q4_k_xl` | 2 | xhigh |
+| Experimental | `qwen3.8-flash-next-3p` | 3 | xhigh |
+
+Select the **tiercelmoe** provider in OpenClaw’s `/model` picker, or **tiercel** in OpenCode’s model picker. For OpenCode CLI, use `opencode run --model tiercel/<API model ID>`. Each client or conversation selects its own preset. Tiercel runs one engine at a time. When the next request needs a different pass count, the server waits for the current turn, unloads its process and loads the requested mode. The in-memory conversation cache starts cold. Quick Fast and Quick Normal can alternate on the same loaded process. Each distinct pass count has its own SSD spill directory. The explicit reasoning preset also applies when a client sends a contrary thinking flag.
+
+**Reproduce the picker.** Start from the [combined release](https://github.com/LeoStehlik/Strata/releases/tag/tiercel-loop-picker-v1). Install the tested engine with its matching HIP-Halo libraries. Make a separate copy of Control 0.1.70 and overlay both `terminal/serve/server.py` and `terminal/serve/loop_modes.py` into that copy's `serve/` directory. Add the [four-entry profile object](https://github.com/LeoStehlik/Strata/blob/b2df5fb0cf0b20b84c321f095ec49a257db209d9/docs/LOOPED_ADAPTER.md#select-a-pass-count-by-api-model-id-on-tiercel) to the serving profile. Point its `exe` at the loop engine and `lib_dirs` at the matching runtime. Its `user_args` must select the adapter, `--loop-passes 2` and a dedicated `--conversation-spill-dir`. Start that Control copy's `strata.py serve --profile …` with its packaged Python. Register the four IDs in the client. On OpenClaw, extend the provider catalog, model defaults/aliases, and each applicable agent's model-policy allowlist. On OpenCode, add all four under the existing provider's models.
+
+**Live verification.** The Mac mini authenticated using Francis's OpenClaw provider credentials. A 19,981-token two-pass request invoked `lookup_bin` with integer `407`. The follow-up reused 20,010 tokens and returned the tool's receipt code. The running OpenClaw Gateway reported all four picks available to Francis and discord-local. Kobe's OpenCode model list reported all four. The server unit suite, including the preset regressions, passed 464 tests.
+
+A streaming test exercised Fast → Normal → Experimental → Coding with the same arithmetic prompt. All four returned 43. The host process arguments and authenticated health confirmed 1, 1, 3 and 2 passes. The two quick presets used the same PID. Fast emitted zero reasoning characters even with contrary client settings, and each xhigh preset emitted a reasoning stream. Requests that changed pass count took **79.8, 94.4 and 115.9 seconds** including loading, prompt processing and the answer. Switching between Quick presets took **1.4 seconds** including the answer. These are single requests while validating the deployment. OpenCode also returned the expected answer using its Coding picker entry from Kobe; its first CLI run reported a retry during changeover. [Per-request measurements](picker-verification.json)
+
+**Rollback on Tiercel.** The private profile directory is `~/.local/share/strata/flash-next`. To go back to the original single-pass service, remove the `40-loop-picker.conf` systemd user override, restore `strata-known-good.json` from its `deployment-single-before-loop-20261202` subdirectory, run `systemctl --user daemon-reload` and restart the unit. This restores the original executable, arguments and spill path. If credentials have since rotated, carry the current credentials forward. Select the canonical ID in clients when using the old server.
 
 ## Source and artifacts
 
