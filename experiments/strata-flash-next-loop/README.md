@@ -4,6 +4,17 @@
 
 This experiment runs the Looped adapter against the same Unsloth UD-Q4_K_XL base and DFlash2 drafter as Tiercel's production service. T1 uses the ordinary model. T2 sends the activations through layers 16–31 a second time and uses the learned adapter. The base weights are shared. Each pass has its own recurrent and attention state.
 
+## What changed in the Skeptikal Techie (Leo) build
+
+| Component | Change on Tiercel |
+| --- | --- |
+| Strata v0.2.23 cache baseline, `eee57f1` | Carried upstream PR #7382 so new conversations can park when pinned entries fill the cache. PR #7346 adds direct spill to SSD when RAM cannot take a conversation. The shared service enables it with `STRATA_SPILL_STREAM=1`. |
+| HIP loop engine, `6f09a62` | Ported Alexey Fateev’s recurrent adapter path to the Radeon 8060S. FP32 matrix multiplication uses hipBLAS. The loader reads the adapter’s nested configuration. Two passes run core layers 16–31 twice using the same base weights. |
+| Saved conversations | The adapter contents, pass count and LoopCD weight contribute to checkpoint identity. A fresh process restored its own mode’s continuation, and cross-mode restoration was rejected. |
+| Optional Control picker, `b2df5fb` | Quick Fast = one pass, thinking off. Quick Normal = one pass, xhigh. Coding = two passes, xhigh. Experimental = three passes, xhigh. The Quick modes share a worker. Changing pass count reloads it and uses a separate spill directory. |
+
+The fork supplies the engine and optional picker. Fateev supplies the trained adapter and matching JSON. The December 5 check found the cache-patched single-pass engine serving shared traffic. The isolated coding trial used the two-pass binary with UD-Q4_K_XL and DFlash2. Four reloads in the earlier mixed-client trial took 101–144 seconds each. [Skeptikal Techie fork](https://github.com/LeoStehlik/Strata#what-i-adapted) · [Pinned adapter files](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next/tree/6dd1db3e9e66ae80e29cfc816f604cc0960e0cec) · [Mixed-client measurements](interleaved-clients-2026-12-02.md) · [Coding comparison](https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff)
+
 ## Results on December 2, 2026
 
 One AMD Ryzen AI Max+ 395 with Radeon 8060S (gfx1151), 128 GB unified memory, Ubuntu 26.04.1, kernel 7.0.0-44-generic, CPU governor `performance`. All 24,576 experts were resident. Both variants used one slot, INT8 KV, an 8,192-token context, 2,048-token prefill chunks, DFlash2 window 8, draft confidence 0.35, greedy sampling, and thinking off. The timed prompt followed the same retrieval and tool probes in each fresh process. The model was loaded, and the timed prompt had zero reused tokens. One run per variant.
